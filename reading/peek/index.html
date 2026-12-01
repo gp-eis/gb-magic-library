@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>PEEK · GB Magic Library</title>
+<!-- PEEK for the Level B · 8 books (user 2026-11-28: "build them like Bye-Bye Sugar Bugs", "make sure the individual items are
+     clickable"). The designer's own cover, every tappable thing its own cut-out on a clean background (tools/peek_cut.py);
+     tap a thing: it bounces, the picture zooms in, it talks (TALK) / says its word (WORD) / the title is read (TITLE),
+     words light up as they are said, English or Korean. (Tracing a word was taken out: user 2026-11-30.)
+     Data: <id>/book.js (tools/make_peek.cjs from content/peek/plan.json). Open with ?id=b8-1 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Noto+Sans+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../ui/cl-buttons.css">
+<style>
+:root{--bg:#24222b;--paper:#fffdf7;--ink:#2b2730;--gold:#ffcf3f;--purple:#5b3fa8;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none;
+  font-family:"Nunito","Noto Sans KR",system-ui,sans-serif;color:var(--ink)}
+#view{position:fixed;inset:0;overflow:hidden}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .7s var(--ease)}
+#cam.now{transition:none}
+#cam img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
+#cam .item{transform-origin:50% 85%}
+#cam .item.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+#cam .item.hint{animation:wig 1.1s ease-in-out}
+#cam .item.seen{}
+@keyframes hop{0%{transform:scale(1)}35%{transform:scale(1.08) translateY(-3%)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes wig{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-2.5deg) scale(1.04)}60%{transform:rotate(2deg) scale(1.03)}}
+.spark{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;z-index:50;
+  background:radial-gradient(circle,#fff 0 18%,#ffe27a 30%,rgba(255,207,63,0) 70%);animation:spark .9s ease-out forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+/* top bar */
+.bar{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));
+  display:flex;align-items:center;gap:10px;z-index:30;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .grow{flex:1}
+.found{background:rgba(255,253,247,.94);border-radius:999px;padding:8px 16px;font:700 18px "Fredoka",sans-serif;color:var(--purple);
+  box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#lang{border:0;border-radius:999px;background:rgba(36,34,43,.7);color:#fff;font:700 15px "Fredoka",sans-serif;padding:0;height:46px;display:flex;align-items:center;gap:2px;cursor:pointer}
+#lang span{padding:9px 12px;border-radius:999px;opacity:.65}
+#lang span.cur{background:#fff;color:var(--ink);opacity:1}
+body.zoomed #lang{opacity:.0;pointer-events:none}
+/* the lesson card */
+.panel{position:fixed;left:50%;bottom:max(110px,calc(env(safe-area-inset-bottom) + 110px));transform:translate(-50%,30px);width:min(92vw,760px);
+  background:rgba(255,253,247,.96);border-radius:28px;padding:18px 22px 16px;box-shadow:0 0 0 4px var(--gold),0 14px 36px rgba(0,0,0,.4);
+  display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:20}
+.panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.caption{font:800 clamp(20px,3.4vw,32px)/1.3 "Nunito","Noto Sans KR",sans-serif;text-align:center}
+.caption .w{opacity:.16;transition:opacity .18s}
+.caption .w.on{opacity:1}
+.bigword{font:700 clamp(48px,9vw,104px)/1 "Fredoka","Noto Sans KR",sans-serif;color:var(--purple);text-align:center;cursor:pointer}
+.bigword.ko{font-size:clamp(36px,6vw,68px)}
+.bigword.bounce{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+.listen{width:66px;height:66px;border-radius:50%;border:0;background:#4bb8d8;color:#fff;font-size:30px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.listen.on{animation:ring .9s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(75,184,216,.55)}100%{box-shadow:0 0 0 20px rgba(75,184,216,0)}}
+#back{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:80px;height:80px;margin-left:-40px;border-radius:50%;border:0;
+  background:var(--gold);color:var(--ink);font:700 40px/1 "Fredoka",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none;z-index:25;cursor:pointer}
+body.zoomed #back{display:block}
+#done{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(20,16,40,.55)}
+#done.show{display:flex}
+#done .card{background:var(--paper);border-radius:30px;padding:28px 34px;text-align:center;box-shadow:0 0 0 5px var(--gold),0 16px 40px rgba(0,0,0,.45);max-width:90vw}
+#done h2{font:700 clamp(28px,4vw,42px) "Fredoka",sans-serif;margin:0 0 6px;color:var(--purple)}
+#done p{font:700 20px "Nunito","Noto Sans KR",sans-serif;margin:0 0 18px}
+@media (prefers-reduced-motion: reduce){#cam{transition:none}#cam .item.hop,#cam .item.hint,.bigword.bounce{animation:none}}
+</style>
+<script src="../../ui/mate.js"></script>
+<script src="../../ui/tap-sounds.js"></script>
+<script src="../../ui/rotate.js" data-base="../../"></script>
+</head>
+<body>
+<div id="view"><div id="cam"></div></div>
+<div class="bar">
+  <button class="clb" type="button" id="home"><span class="i">←</span>Quest</button>
+  <span class="found" id="found">⭐ 0 / 0</span>
+  <span class="grow"></span>
+  <button id="lang" type="button" aria-label="Language"><span data-l="ko">KOR</span><span data-l="en">ENG</span></button>
+</div>
+<div class="panel" id="panel"></div>
+<button id="back" type="button" aria-label="Back to the whole cover">‹</button>
+<div id="done"><div class="card"><h2 id="dTitle">You peeked at everything!</h2><p id="dText"></p>
+  <button class="clb clb--done clb--lg" type="button" id="dBtn"><span class="i">✓</span>Back to the quest</button></div></div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const id = (new URLSearchParams(location.search).get('id') || 'b8-1').replace(/[^a-z0-9-]/gi, '');
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const muted = () => store.get('cl.muted') === '1';
+  let lang = store.get('cl.peek.lang') === 'ko' ? 'ko' : 'en';
+  const s = document.createElement('script'); s.src = id + '/book.js'; s.onload = () => boot(window.PEEK_BOOK); document.head.appendChild(s);
+
+  function boot(B) {
+    document.title = 'PEEK · ' + B.title;
+    const [W, H] = B.cover, cam = $('cam'), base = id + '/';
+    cam.style.width = W + 'px'; cam.style.height = H + 'px';
+    const plate = new Image(); plate.src = base + 'plate.webp'; plate.style.cssText = `left:0;top:0;width:${W}px;height:${H}px`; cam.appendChild(plate);
+    // draw order: the title at the back, then bigger things before smaller ones (the bouquet sits on the man)
+    const order = B.spots.slice().sort((a, b) => (a.kind === 'TITLE' ? -1 : b.kind === 'TITLE' ? 1 : b.rect[2] * b.rect[3] - a.rect[2] * a.rect[3]));
+    const hit = {};                                    // alpha masks at 1/4 size, for taps on the thing itself only
+    order.forEach(sp => {
+      const im = new Image(); im.className = 'item'; im.alt = ''; im.src = base + sp.id + '.webp';
+      const [x, y, w, h] = sp.rect; im.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; sp.el = im; cam.appendChild(im);
+      im.onload = () => { const c = document.createElement('canvas'); c.width = Math.ceil(w / 4); c.height = Math.ceil(h / 4);
+        const g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height); hit[sp.id] = { d: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }; };
+    });
+    const seenK = 'cl.peek.' + id + '.seen';
+    const seen = new Set(JSON.parse(store.get(seenK) || '[]'));
+    const total = () => B.spots.length, got = () => seen.size;
+    function count() { $('found').textContent = '⭐ ' + got() + ' / ' + total(); B.spots.forEach(sp => sp.el.classList.toggle('seen', seen.has(sp.id))); }
+
+    /* ---------- camera ---------- */
+    let fitS = 1, fitX = 0, fitY = 0, zoomed = null;
+    function setCam(s, x, y, now) { cam.classList.toggle('now', !!now || RM); cam.style.transform = `translate(${x}px,${y}px) scale(${s})`; }
+    function fit(now) {
+      const vw = innerWidth, vh = innerHeight; fitS = Math.min(vw / W, vh / H); fitX = (vw - W * fitS) / 2; fitY = (vh - H * fitS) / 2;
+      if (zoomed) zoomTo(zoomed, true); else setCam(fitS, fitX, fitY, now);
+    }
+    function zoomTo(sp, now) {
+      const vw = innerWidth, vh = innerHeight, panelTop = vh - Math.min(vh * .46, 330);   // keep the thing above the card
+      let [x, y, w, h] = sp.rect; if (h > w * 1.4) h = w * 1.2;                  // a tall thing (the giraffe): show its top part, the face
+      const pad = 1.18, s = Math.max(fitS * 1.3, Math.min(vw * .86 / (w * pad), (panelTop - 70) / (h * pad), fitS * 3.2));   // always closer than the whole cover
+      const cx = x + w / 2, cy = y + h / 2; setCam(s, vw / 2 - cx * s, (70 + panelTop) / 2 - cy * s, now);
+    }
+    addEventListener('resize', () => fit(true)); fit(true);
+
+    /* ---------- tapping a thing ---------- */
+    function toCover(e) { const r = cam.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    function thingAt(px, py) {
+      for (let i = order.length - 1; i >= 0; i--) {
+        const sp = order[i], m = hit[sp.id], [x, y, w, h] = sp.rect; if (!m || px < x || py < y || px >= x + w || py >= y + h) continue;
+        const ix = Math.floor((px - x) / 4), iy = Math.floor((py - y) / 4);
+        // forgiving: a tap counts if the thing is under the finger or within 3 cells of it (small fingers, thin lines)
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const xx = ix + dx, yy = iy + dy;
+          if (xx >= 0 && yy >= 0 && xx < m.w && yy < m.h && m.d[(yy * m.w + xx) * 4 + 3] > 60) return sp; }
+      }
+      return null;
+    }
+    $('view').addEventListener('pointerup', e => {
+      if (zoomed) return;
+      const [px, py] = toCover(e), sp = thingAt(px, py); if (sp) open(sp);
+    });
+
+    /* ---------- voices ---------- */
+    let audio = null, timers = [];
+    function stopVoice() { timers.forEach(clearTimeout); timers = []; if (audio) { audio.pause(); audio = null; } try { speechSynthesis.cancel(); } catch (e) {} document.querySelectorAll('.listen.on').forEach(b => b.classList.remove('on')); }
+    function lightWords(words, ms) { words.forEach(w => w.classList.remove('on')); words.forEach((w, i) => timers.push(setTimeout(() => w.classList.add('on'), 150 + i * ms / Math.max(1, words.length)))); }
+    function speak(file, text, words, btn, onStart) {
+      stopVoice(); if (btn) btn.classList.add('on'); if (onStart) onStart();
+      const end = () => { if (btn) btn.classList.remove('on'); if (words) words.forEach(w => w.classList.add('on')); };
+      if (muted()) { if (words) lightWords(words, words.length * 330); timers.push(setTimeout(end, (words ? words.length : 4) * 330 + 300)); return; }
+      const a = new Audio(base + file); audio = a;
+      a.addEventListener('loadedmetadata', () => { if (words) lightWords(words, (a.duration || 3) * 1000 * .92); });
+      a.addEventListener('ended', end);
+      a.addEventListener('error', () => {           // not recorded yet: the device's own voice stands in
+        if (audio !== a) return; audio = null;
+        try { const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'ko' ? 'ko-KR' : 'en-US'; u.rate = .92; u.onend = end; speechSynthesis.speak(u); } catch (er) { end(); }
+        if (words) lightWords(words, Math.max(1500, text.split(/\s+/).length * 380));
+      });
+      a.play().catch(() => {});
+    }
+    function caption(lines) {
+      const cap = document.createElement('div'); cap.className = 'caption'; const words = [];
+      lines.forEach(line => { const d = document.createElement('div'); line.split(' ').forEach((w, i) => { if (i) d.appendChild(document.createTextNode(' ')); const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; d.appendChild(sp); words.push(sp); }); cap.appendChild(d); });
+      return { cap, words };
+    }
+    function listenBtn() { const b = document.createElement('button'); b.className = 'listen'; b.type = 'button'; b.textContent = '🔊'; b.setAttribute('aria-label', 'Hear it again'); return b; }
+
+    /* ---------- a lesson ---------- */
+    function open(sp) {
+      zoomed = sp; document.body.classList.add('zoomed'); sp.el.classList.remove('hop'); void sp.el.offsetWidth; sp.el.classList.add('hop');
+      sparkle(sp); zoomTo(sp);
+      const P = $('panel'); P.innerHTML = ''; const lines = sp[lang] || sp.en, text = lines.join(' '), file = sp.audio[lang];
+      const b = listenBtn();
+      if (sp.kind === 'TALK') { const C = caption(lines); P.append(C.cap, b); b.onclick = () => speak(file, text, C.words, b); setTimeout(() => speak(file, text, C.words, b), RM ? 0 : 600); }
+      else {   // TITLE: the title big; WORD: the word big and its sentence
+        const big = document.createElement('div'); big.className = 'bigword' + (lang === 'ko' ? ' ko' : '');
+        big.textContent = sp.kind === 'TITLE' ? lines[0] : (lang === 'ko' ? sp.koWord : sp.word);
+        const bounce = () => { big.classList.remove('bounce'); void big.offsetWidth; big.classList.add('bounce'); };
+        P.append(big); let C = null; if (sp.kind === 'WORD' && lines.length > 1) { C = caption(lines.slice(1)); P.append(C.cap); }
+        P.append(b); const go = () => speak(file, text, C && C.words, b, bounce); b.onclick = go; big.onclick = go; setTimeout(go, RM ? 0 : 600);
+      }
+      requestAnimationFrame(() => P.classList.add('show'));
+      if (!seen.has(sp.id)) { seen.add(sp.id); store.set(seenK, JSON.stringify([...seen])); count(); }
+    }
+    function close() {
+      stopVoice(); $('panel').classList.remove('show'); document.body.classList.remove('zoomed'); zoomed = null; setCam(fitS, fitX, fitY);
+      if (got() >= total()) setTimeout(celebrate, 700);
+    }
+    $('back').onclick = close;
+
+    /* ---------- a nudge: an unseen thing wiggles now and then ---------- */
+    setInterval(() => {
+      if (zoomed || RM) return;
+      const left = B.spots.filter(sp => !seen.has(sp.id)); const sp = left[Math.floor(Math.random() * left.length)]; if (!sp) return;
+      sp.el.classList.remove('hint'); void sp.el.offsetWidth; sp.el.classList.add('hint'); setTimeout(() => sp.el.classList.remove('hint'), 1200);
+    }, 2600);
+    function sparkle(sp) {
+      if (RM) return; const [x, y, w, h] = sp.rect;
+      for (let i = 0; i < 14; i++) { const d = document.createElement('span'); d.className = 'spark'; const a = Math.random() * 6.283, r = 80 + Math.random() * 160;
+        d.style.left = (x + w / 2) + 'px'; d.style.top = (y + h / 2) + 'px'; d.style.setProperty('--dx', Math.cos(a) * r + 'px'); d.style.setProperty('--dy', Math.sin(a) * r + 'px');
+        d.style.width = d.style.height = '60px'; cam.appendChild(d); setTimeout(() => d.remove(), 950); }
+    }
+
+    /* ---------- language ---------- */
+    function paintLang() { document.querySelectorAll('#lang span').forEach(s => s.classList.toggle('cur', s.dataset.l === lang)); document.documentElement.lang = lang; }
+    $('lang').onclick = () => { lang = lang === 'en' ? 'ko' : 'en'; store.set('cl.peek.lang', lang); paintLang(); };
+    paintLang();
+
+    /* ---------- all found ---------- */
+    function celebrate() {
+      if ($('done').classList.contains('show')) return;
+      $('dText').textContent = lang === 'ko' ? '표지의 모든 것을 찾았어요! 이제 영상을 보러 가요.' : 'You found everything on the cover. Next, watch the story!';
+      $('done').classList.add('show'); if (window.CLTapSounds) CLTapSounds.play('magic');
+    }
+    const home = () => { stopVoice(); location.href = '../../index.html'; };
+    $('home').onclick = home; $('dBtn').onclick = home;
+    count();
+  }
+})();
+</script>
+</body>
+</html>

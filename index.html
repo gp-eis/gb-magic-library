@@ -294,7 +294,7 @@ h1{font-family:var(--f-ui);font-weight:600;font-size:clamp(26px,4vw,34px);margin
 <script src="ui/stage.js" data-base=""></script>
 <script src="ui/mate-lines.js"></script>
 <script src="months/current.js"></script>
-<script src="stories/index.js"></script>
+<script src="stories/index.js"></script><script src="reading/peek/books.js"></script>
 <script src="months/catalog.js"></script>
 <link rel="stylesheet" href="ui/cl-buttons.css">
 <link rel="stylesheet" href="ui/cl-bubble.css">
@@ -733,6 +733,7 @@ html:not(.dev) .screen{width:min(100vw,calc(100vh * 1180 / 820))!important;width
     if(n===2 && ((b.act.question||[]).length || (window.CLQuestion||[]).includes(b.id))) return leaveTo('activities/book/question.html?'+q.slice(1));
     if(n===3 && (window.CLThink||[]).includes(b.id)) return leaveTo('activities/'+b.id+'/think.html?'+q.slice(1));
     if(n===4 && ((b.act.express||[]).length || (window.CLStories||[]).includes(b.id))) return leaveTo('activities/book/express.html?'+q.slice(1));
+    if(n===0 && (window.CLPeek||[]).includes(b.id)){ stepDone('peek'); return leaveTo('reading/peek/index.html?'+q.slice(1)); }   // PEEK pages (reading/peek, 2026-11-28)
     pending=STEP_KEYS[n]; const m=SOON[pending];
     $('mIcon').textContent=m[0]; $('mTitle').textContent=m[1]; $('mText').textContent=m[2];
     $('modal').classList.add('on'); $('mBtn').focus();
