@@ -1,51 +1,55 @@
-/* GB Magic Library · Month 8. Made by tools/import_month.cjs from the monthly site; do not edit by hand. */
+/* GB Magic Library · number 1. Made by tools/make_number1.cjs; do not edit by hand. */
 window.CLMonth = {
- "no": 8,
- "label": "Month 8",
- "ko": "8월",
- "importedAt": "2026-10-25T11:30:50.744Z",
- "source": "C:/Users/jdtje/OneDrive/Desktop/Codex Projects/Month8/apps",
+ "no": 1,
+ "label": "No. 1",
+ "ko": "1호",
+ "made": "2026-12-23T13:35:09.309Z",
+ "note": "Number 1; Level B = the former Level B · 8 books",
  "levels": {
   "A": [
    {
-    "id": "a8-1",
+    "id": "a1-1",
     "level": "A",
     "week": 1,
-    "title": "Boing Boing Around the World",
-    "cover": "months/m8/a8-1/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-a/assets/reading/videos/week-1.mp4",
+    "title": "The Best Gift",
+    "cover": "months/m1/a1-1/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "kinder": true
    },
    {
-    "id": "a8-2",
+    "id": "a1-2",
     "level": "A",
     "week": 2,
-    "title": "Frog Prince, Who Do You Like?",
-    "cover": "months/m8/a8-2/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-a/assets/reading/videos/week-2.mp4",
+    "title": "Arm in Arm, Buddy!",
+    "cover": "months/m1/a1-2/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "kinder": true
    },
    {
-    "id": "a8-3",
+    "id": "a1-3",
     "level": "A",
     "week": 3,
-    "title": "Float or Sink",
-    "cover": "months/m8/a8-3/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-a/assets/reading/videos/week-3.mp4",
+    "title": "Grandma Knows Me Best!",
+    "cover": "months/m1/a1-3/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "kinder": true
    },
    {
-    "id": "a8-4",
+    "id": "a1-4",
     "level": "A",
     "week": 4,
-    "title": "I Met the Tooth Fairy",
-    "cover": "months/m8/a8-4/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-a/assets/reading/videos/week-4.mp4",
+    "title": "Dance Around the World!",
+    "cover": "months/m1/a1-4/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "kinder": true
    }
   ],
   "B": [
@@ -92,44 +96,48 @@ window.CLMonth = {
   ],
   "C": [
    {
-    "id": "c8-1",
+    "id": "c1-1",
     "level": "C",
     "week": 1,
-    "title": "Chimpanzee's Curious Eyes",
-    "cover": "months/m8/c8-1/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-c/assets/reading/videos/week-1.mp4",
+    "title": "What's in My Snack Box?",
+    "cover": "months/m1/c1-1/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "locked": true
    },
    {
-    "id": "c8-2",
+    "id": "c1-2",
     "level": "C",
     "week": 2,
-    "title": "Who's Awake at Night?",
-    "cover": "months/m8/c8-2/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-c/assets/reading/videos/week-2.mp4",
+    "title": "The Great Animal Food Hunt!",
+    "cover": "months/m1/c1-2/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "locked": true
    },
    {
-    "id": "c8-3",
+    "id": "c1-3",
     "level": "C",
     "week": 3,
-    "title": "Waiting Is Caring",
-    "cover": "months/m8/c8-3/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-c/assets/reading/videos/week-3.mp4",
+    "title": "Look! The World Below!",
+    "cover": "months/m1/c1-3/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "locked": true
    },
    {
-    "id": "c8-4",
+    "id": "c1-4",
     "level": "C",
     "week": 4,
-    "title": "Are You a Bear Too?",
-    "cover": "months/m8/c8-4/cover.webp",
-    "video": "https://pub-aa69c309a877446c857c4f2564279578.r2.dev/language-m8/apps/level-c/assets/reading/videos/week-4.mp4",
+    "title": "Why Is the Soccer Field Green?",
+    "cover": "months/m1/c1-4/cover.webp",
+    "video": null,
     "activities": null,
-    "custom": null
+    "custom": null,
+    "locked": true
    }
   ]
  }

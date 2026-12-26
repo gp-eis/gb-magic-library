@@ -1,0 +1,54 @@
+/* GB Kinder door on the Level A shelf: see kinder-door.js */
+#cases .kd-ribbon{position:absolute;left:0;top:0;width:1180px;height:820px;z-index:5;pointer-events:none;overflow:visible}
+#cases .kd-ribbon .kd-bow,#cases .kd-ribbon .kd-tag{pointer-events:auto;cursor:pointer}
+#cases.kd-locked .book[data-key^="A"] .tag{display:none}
+.kd-ribbon .kd-bow,.kd-ribbon .kd-bands,.kd-ribbon .kd-tag,.kd-ribbon .kd-glint{transform-box:view-box}
+.kd-ribbon .kd-bow{transform-origin:215.5px 444px}
+.kd-ribbon .kd-bow.kd-wig{animation:kdWig .6s ease}
+@keyframes kdWig{25%{transform:rotate(-7deg) scale(1.06)}55%{transform:rotate(6deg) scale(1.04)}80%{transform:rotate(-2deg)}}
+.kd-ribbon .kd-glint{animation:kdTw 2.4s ease-in-out infinite}
+@keyframes kdTw{50%{opacity:.25}}
+/* untie: the bow loosens and lifts away, the ribbon slides off, the tag drops */
+.kd-untie .kd-bow{animation:kdBowOff 1s cubic-bezier(.5,-0.3,.6,1) forwards}
+@keyframes kdBowOff{20%{transform:scale(1.15) rotate(-6deg)}100%{transform:translate(0,-140px) scale(.2) rotate(40deg);opacity:0}}
+.kd-untie .kd-bands{transform-origin:215.5px 444px;animation:kdBands .7s .45s ease-in forwards}
+@keyframes kdBands{100%{transform:scale(0,0);opacity:0}}
+.kd-untie .kd-tag{animation:kdTag .8s .2s ease-in forwards}
+@keyframes kdTag{100%{transform:translate(20px,160px) rotate(25deg);opacity:0}}
+.kd-untie .kd-glint{animation:none;opacity:1}
+/* after subscribing: a small tag under each Level A cover */
+#cases .kd-kb{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font:700 12px Fredoka,sans-serif;color:#fff;background:linear-gradient(#f06298,#c22d69);padding:2px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 0 #8a1844;z-index:3;pointer-events:none}
+/* the card for grown-ups */
+.kd-ov{position:fixed;inset:0;z-index:9000;background:rgba(30,20,50,.55);display:grid;place-items:center;animation:kdFade .2s ease}
+@keyframes kdFade{from{opacity:0}}
+.kd-card{position:relative;width:600px;box-sizing:border-box;background:#fff8ec;border-radius:28px;box-shadow:0 0 0 6px #e8508a,0 14px 40px rgba(0,0,0,.4);padding:28px 34px 30px;font-family:"Noto Sans KR",Fredoka,sans-serif;text-align:center;color:#2a2340;animation:kdPop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes kdPop{from{opacity:0;scale:.85}}
+.kd-card p{font-size:20px;margin:10px 0 16px;line-height:1.5}
+.kd-card h3{font-size:30px;margin:6px 0 4px;color:#c22d69}
+.kd-top{margin:2px 0 4px}
+.kd-tagmini{display:inline-block;font:700 34px Fredoka,sans-serif;color:#c22d69;background:linear-gradient(#fff9ea,#f3dfb2);border:3px solid #e0a92e;border-radius:10px 14px 14px 10px;padding:4px 22px 6px 30px;position:relative;box-shadow:0 4px 0 #c99a2e}
+.kd-tagmini::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:2.5px solid #e0a92e;background:#f3dfb2}
+.kd-covers{display:flex;gap:12px;justify-content:center;margin:6px 0 20px}
+.kd-covers img{width:96px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.kd-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.kd-btns button,.kd-btns a{font:700 19px "Noto Sans KR",sans-serif;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+.kd-btns small{font-size:15px;font-weight:500}
+.kd-b1{background:linear-gradient(#f06298,#d43a78);color:#fff;box-shadow:0 5px 0 #8a1844}
+.kd-b2{background:#fff;color:#c22d69;box-shadow:0 0 0 3px #e8508a,0 5px 0 #f2b6cd}
+.kd-btns button:active,.kd-btns a:active{transform:translateY(3px)}
+.kd-x{position:absolute;right:14px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:#f4e3d0;color:#5a4a3a;font-size:20px;cursor:pointer}
+.kd-q{font:700 44px Fredoka,sans-serif;margin:6px 0 16px}
+.kd-opts{display:flex;gap:14px;justify-content:center}
+.kd-opts button{width:84px;height:64px;border-radius:18px;border:0;background:#fff;box-shadow:0 0 0 3px #e8508a,0 5px 0 #f2b6cd;font:700 26px Fredoka,sans-serif;color:#2a2340;cursor:pointer}
+.kd-opts button.kd-no{animation:kdNo .4s}
+@keyframes kdNo{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.kd-soon{font-weight:700;color:#c22d69}
+
+/* locked books (Level C · 1): padlock, no NEW tag, a little faded; tapping shakes the cover and says coming soon */
+#cases .book.kd-locked-book .tag{display:none}
+#cases .book.kd-locked-book img{filter:saturate(.7) brightness(.92)}
+#cases .kd-lk{position:absolute;right:-9px;top:-11px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 0 0 3px #e0a92e,0 3px 0 #a8741a;z-index:3;pointer-events:none}
+#cases .book.kd-shake{animation:kdNo .4s}
+.kd-bigicon{font-size:54px;line-height:1;margin-top:4px}
+.kd-card p small{font-size:16px;color:#6a5a4a}
+.kd-covers.kd-dim img{filter:saturate(.7)}

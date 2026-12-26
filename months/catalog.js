@@ -1,40 +1,44 @@
-/* Every month imported into GB Magic Library (one Library Tower floor each). Made by tools/import_month.cjs. */
+/* Every number in GB Magic Library (one Library Tower floor each). Made by tools/make_number1.cjs (number 1). */
 window.CLMonths = {
- "live": 8,
+ "live": 1,
  "months": {
-  "8": {
-   "no": 8,
-   "label": "Month 8",
-   "ko": "8월",
+  "1": {
+   "no": 1,
+   "label": "No. 1",
+   "ko": "1호",
    "levels": {
     "A": [
      {
-      "id": "a8-1",
+      "id": "a1-1",
       "week": 1,
-      "title": "Boing Boing Around the World",
-      "cover": "months/m8/a8-1/cover.webp",
-      "custom": null
+      "title": "The Best Gift",
+      "cover": "months/m1/a1-1/cover.webp",
+      "custom": null,
+      "kinder": true
      },
      {
-      "id": "a8-2",
+      "id": "a1-2",
       "week": 2,
-      "title": "Frog Prince, Who Do You Like?",
-      "cover": "months/m8/a8-2/cover.webp",
-      "custom": null
+      "title": "Arm in Arm, Buddy!",
+      "cover": "months/m1/a1-2/cover.webp",
+      "custom": null,
+      "kinder": true
      },
      {
-      "id": "a8-3",
+      "id": "a1-3",
       "week": 3,
-      "title": "Float or Sink",
-      "cover": "months/m8/a8-3/cover.webp",
-      "custom": null
+      "title": "Grandma Knows Me Best!",
+      "cover": "months/m1/a1-3/cover.webp",
+      "custom": null,
+      "kinder": true
      },
      {
-      "id": "a8-4",
+      "id": "a1-4",
       "week": 4,
-      "title": "I Met the Tooth Fairy",
-      "cover": "months/m8/a8-4/cover.webp",
-      "custom": null
+      "title": "Dance Around the World!",
+      "cover": "months/m1/a1-4/cover.webp",
+      "custom": null,
+      "kinder": true
      }
     ],
     "B": [
@@ -69,32 +73,36 @@ window.CLMonths = {
     ],
     "C": [
      {
-      "id": "c8-1",
+      "id": "c1-1",
       "week": 1,
-      "title": "Chimpanzee's Curious Eyes",
-      "cover": "months/m8/c8-1/cover.webp",
-      "custom": null
+      "title": "What's in My Snack Box?",
+      "cover": "months/m1/c1-1/cover.webp",
+      "custom": null,
+      "locked": true
      },
      {
-      "id": "c8-2",
+      "id": "c1-2",
       "week": 2,
-      "title": "Who's Awake at Night?",
-      "cover": "months/m8/c8-2/cover.webp",
-      "custom": null
+      "title": "The Great Animal Food Hunt!",
+      "cover": "months/m1/c1-2/cover.webp",
+      "custom": null,
+      "locked": true
      },
      {
-      "id": "c8-3",
+      "id": "c1-3",
       "week": 3,
-      "title": "Waiting Is Caring",
-      "cover": "months/m8/c8-3/cover.webp",
-      "custom": null
+      "title": "Look! The World Below!",
+      "cover": "months/m1/c1-3/cover.webp",
+      "custom": null,
+      "locked": true
      },
      {
-      "id": "c8-4",
+      "id": "c1-4",
       "week": 4,
-      "title": "Are You a Bear Too?",
-      "cover": "months/m8/c8-4/cover.webp",
-      "custom": null
+      "title": "Why Is the Soccer Field Green?",
+      "cover": "months/m1/c1-4/cover.webp",
+      "custom": null,
+      "locked": true
      }
     ]
    }

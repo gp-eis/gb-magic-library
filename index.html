@@ -301,6 +301,7 @@ h1{font-family:var(--f-ui);font-weight:600;font-size:clamp(26px,4vw,34px);margin
 <link rel="stylesheet" href="ui/wardrobe.css">
 <link rel="stylesheet" href="ui/room.css">
 <link rel="stylesheet" href="ui/tower.css">
+<link rel="stylesheet" href="ui/kinder-door.css">
 <link rel="stylesheet" href="ui/parents.css">
 <link rel="stylesheet" href="ui/certificates.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
@@ -517,7 +518,7 @@ html:not(.dev) .screen{width:min(100vw,calc(100vh * 1180 / 820))!important;width
   function bookOf(L,i){
     const b=MONTH&&MONTH.levels[L]&&MONTH.levels[L][i];
     if(!b) return Object.assign({id:'demo-'+L+i,key:L+i},BOOKS[i]);
-    return {id:b.id,key:L+i,t:b.title,c:b.cover,cat:'Week '+b.week,video:b.video,act:b.activities||{},custom:b.custom};
+    return {id:b.id,key:L+i,t:b.title,c:b.cover,cat:'Week '+b.week,video:b.video,act:b.activities||{},custom:b.custom,locked:!!b.locked,kinder:!!b.kinder};
   }
   window.clBook=bookOf;
   const STEP_KEYS=['peek','read','question','think','express','create'];   // PEEK (cover) · VIDEO · QUESTION · THINK · EXPRESS · CREATE
@@ -574,6 +575,7 @@ html:not(.dev) .screen{width:min(100vw,calc(100vh * 1180 / 820))!important;width
         cases.appendChild(btn);
       }
     });
+    if(window.CLKinder) CLKinder.decorate();
   }
 
   // Ledges measured on the painted My Library room (app coordinates).
@@ -674,6 +676,8 @@ html:not(.dev) .screen{width:min(100vw,calc(100vh * 1180 / 820))!important;width
   function openNook(){ if(busy) return; buildNook(); show('nook'); if(((realRecord&&realRecord.pages)||[]).some(p=>p&&p.imageBlob)) fillFrames(); else { fillFrames(); $('nookBubble').textContent=ml('nookArrive'); } }
 
   async function openBook(btn,L,i,origin){
+    if(L==='A' && window.CLKinder && !CLKinder.on()){ CLKinder.ask(); return; }   // Level A belongs to GB Kinder (ui/kinder-door.js)
+    if(bookOf(L,i).locked && window.CLKinder){ CLKinder.soon(L,i); return; }   // locked books (Level C · 1): coming soon
     if(busy) return; busy=true; current={L,i,origin};
     const bk=bookOf(L,i);
     const from=rectIn(btn.querySelector('img'));
@@ -1002,3 +1006,4 @@ html:not(.dev) .screen{width:min(100vw,calc(100vh * 1180 / 820))!important;width
 <script src="ui/certificates.js"></script>
 <script src="ui/room.js"></script>
 <script src="ui/tower.js"></script>
+<script src="ui/kinder-door.js"></script>

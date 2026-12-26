@@ -55,7 +55,7 @@
     'Saved. Save again to keep your latest changes.':'저장했어요. 새로 꾸민 내용도 다시 저장해 주세요.',
     'Unfinished editor work resets on refresh. Finished work saved to My Library stays in this browser until its site data is cleared.':'새로고침하면 저장하지 않은 작업은 초기화돼요. 내 보관함에 저장한 작품은 이 브라우저의 사이트 데이터를 지우기 전까지 보관돼요.',
     'Go to my book':'책으로 이동', 'My little storybook':'나의 작은 이야기책',
-    'For grown-ups':'보호자·선생님', 'Level B · Month 8 · Week 4':'레벨 B · 8월 · 4주',
+    'For grown-ups':'보호자·선생님', 'Level B · 1 · Week 4':'레벨 B · 1호 · 4주',
     'Print the tracing workbook ↗':'따라 쓰기 활동지 인쇄 ↗',
     'Pictures and drawings stay in this browser session. Refreshing resets the work.':'사진과 그림은 현재 브라우저에서만 사용돼요. 새로고침하면 작품이 초기화돼요.',
     'This sample brings the illustration to life; it does not change the original reading video.':'이 체험은 그림 속 사물을 움직여요. 원본 읽기 영상 자체를 바꾸지는 않아요.',

@@ -8,7 +8,7 @@
    The library calls CLCerts.check() after any book is finished. Needs window.clProgress (library page). */
 (function () {
   const D = window.CLParentData;
-  const MONTH = (window.CLMonth && window.CLMonth.no) || (D && D.program.monthNo) || 8;
+  const MONTH = (window.CLMonth && window.CLMonth.no) || (D && D.program.monthNo) || 1;
   const REAL = 'B3';
   const LEVELS = ['A', 'B', 'C'];
   const LEVEL_COLOR = { A: '#ff8a5c', B: '#5b3fa8', C: '#20b486' };
@@ -74,7 +74,7 @@
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     if (logo) { const lw = 260, lh = lw * logo.height / logo.width; c.drawImage(logo, W / 2 - lw / 2, 138 - lh, lw, lh); }   // official logo
     c.fillStyle = '#0B2644'; c.font = '700 74px Fraunces'; c.fillText('Certificate of Reading', W / 2, 206);
-    c.fillStyle = '#5b4a2a'; c.font = '700 28px "Noto Sans KR"'; c.fillText(`${monthNo}월 독서 인증서`, W / 2, 252);
+    c.fillStyle = '#5b4a2a'; c.font = '700 28px "Noto Sans KR"'; c.fillText(`${monthNo}호 독서 인증서`, W / 2, 252);
 
     c.fillStyle = '#6b6050'; c.font = 'italic 600 26px Nunito'; c.fillText('This certificate is proudly presented to', W / 2, 314);
     c.font = '700 84px Fredoka'; const nw = c.measureText(me.name).width;
@@ -84,7 +84,7 @@
 
     const lv = cert.levels.slice().sort();
     c.fillStyle = '#3b3552'; c.font = '700 27px Nunito';
-    c.fillText(`for reading all four books of Month ${monthNo} and sharing big ideas!`, W / 2, 486);
+    c.fillText(`for reading all four books of No. ${monthNo} and sharing big ideas!`, W / 2, 486);
     c.fillStyle = '#5b4a2a'; c.font = '600 24px "Noto Sans KR"'; c.fillText(`이번 달의 동화 4권을 모두 읽고, 묻고, 생각하고, 표현했어요.`, W / 2, 524);
 
     // the four books, each with a gold seal
@@ -147,7 +147,7 @@
   if (hall) hall.appendChild(card);
   function drawCard() {
     const m = load()[MONTH];
-    card.innerHTML = `<span class="medal">${m ? '🏅' : '🎖️'}</span><span class="txt"><b>${MONTH}월 인증서</b><small>${m ? 'Earned! Tap to see' : 'Finish 4 books of a level'}</small></span>
+    card.innerHTML = `<span class="medal">${m ? '🏅' : '🎖️'}</span><span class="txt"><b>${MONTH}호 인증서</b><small>${m ? 'Earned! Tap to see' : 'Finish 4 books of a level'}</small></span>
       <span class="rows">${LEVELS.map(l => { const n = booksDone(l); return `<span class="row"><i style="background:${LEVEL_COLOR[l]}">${l}</i>${[0, 1, 2, 3].map(k => `<em class="${k < n ? 'on' : ''}"></em>`).join('')}</span>`; }).join('')}</span>`;
     card.classList.toggle('earned', !!m);
   }

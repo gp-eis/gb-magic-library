@@ -5,8 +5,8 @@
   else root.GPCatalog=catalog;
 })(typeof window!=='undefined'?window:globalThis,function(){
   return {
-    label:'Level B · Month 8',
-    note:'Local preview uses the available Level B, Month 8 books—not a confirmed class assignment.',
+    label:'Level B · 1',
+    note:'Local preview uses the available Level B · 1 books—not a confirmed class assignment.',
     avatars:[
       {id:'penny',name:'Penny'},{id:'gerry',name:'Gerry'},{id:'ria',name:'Ria'},{id:'syd',name:'Syd'},
       {id:'wanda',name:'Wanda'},{id:'don',name:'Don'},{id:'coover',name:'Coover'}
