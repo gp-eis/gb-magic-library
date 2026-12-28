@@ -3,9 +3,9 @@
    the four Level A covers are tied up with a satin gift ribbon and a "GB Kinder" tag. Tapping a cover, the bow or the tag
    opens a card for grown-ups. After subscribing the bow unties, the ribbon slides away and the books open as usual.
    STAND-IN until accounts exist: "이미 구독했어요" (after the parent check) just remembers it on this device
-   (localStorage cl.kinder = '1'). GB Kinder's own web address is not decided yet: set URL below when it is. */
+   (localStorage cl.kinder = '1'). URL below = GB Kinder's website (the demo for now). */
 (function () {
-  const URL = '';                       // GB Kinder website (Level A); empty = not open yet
+  const URL = 'https://gp-eis.github.io/gb-kinder/';   // GB Kinder website (demo since 24 Dec); empty = not open yet
   const KEY = 'cl.kinder';
   const on = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const set = v => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} };
@@ -137,7 +137,7 @@
     const c = card(`<button class="kd-x" type="button" data-kd-close aria-label="Close">✕</button>
       <div class="kd-top"><span class="kd-tagmini">GB Kinder</span></div>
       <p><b>GB Kinder</b>는 GPEIS의 유아 프로그램이에요.<br>Level A 이야기를 한국어 동화, 이야기 활동, English Story,<br>워크북으로 만나요.</p>
-      ${URL ? '<div class="kd-btns"><a class="kd-b1" href="' + URL + '" target="_top">GB Kinder 바로가기</a></div>' : '<p class="kd-soon">GB Kinder 사이트는 곧 열려요!</p><div class="kd-btns"><button type="button" class="kd-b2" data-kd-close>확인</button></div>'}`);
+      ${URL ? '<div class="kd-btns"><a class="kd-b1" href="' + URL + '" target="_blank" rel="noopener">GB Kinder 바로가기 ›</a></div>' : '<p class="kd-soon">GB Kinder 사이트는 곧 열려요!</p><div class="kd-btns"><button type="button" class="kd-b2" data-kd-close>확인</button></div>'}`);
   }
   function have() {
     close(); set(true); untie();
