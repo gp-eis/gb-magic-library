@@ -103,7 +103,7 @@
     return `<h1>이번 달 학습</h1><p class="sub">${esc(window.CLMonth ? CLMonth.ko + "의 책 · " + CLMonth.label : P.month)} · 레벨마다 일주일에 한 권, 한 달에 네 권씩 새 책이 열려요.</p>
       <div class="pa-row">
         <div class="pa-card pa-program"><div class="big">${done}<small style="font-size:22px;color:#ded6f7">/12</small></div>
-          <div><b>${esc(P.name)} · ${esc(P.tagline)}</b><span>이번 달 완료한 책 · 일 년 동안 ${P.perYear}권의 좋은 책을 만나요.</span><span>${esc(P.note)}</span></div></div>
+          <div><b>${esc(P.name)} · ${esc(P.tagline)}</b><span>이번 달 완료한 책</span><span>${esc(P.note)}</span></div></div>
         <div class="pa-card"><h3>책 한 권의 학습 순서</h3><div class="pa-cycle">${D.cycle.map(c => `<div><b>${c.en}</b><strong>${c.ko}</strong><span>${esc(c.text)}</span></div>`).join('')}</div></div>
         <div class="pa-levels">${D.levels.map(l => `<div class="pa-card pa-lv"><h4><i style="background:${l.color}">${l.icon}</i>${l.name}</h4>
           ${BOOK_IDS.map(i => { const b = book(l.id, i); return `<div class="pa-book"><img src="${b.c}" alt=""><b>${i + 1}주 · ${esc(b.t)}</b>${pill(bookState(l.id, i))}</div>`; }).join('')}</div>`).join('')}</div>

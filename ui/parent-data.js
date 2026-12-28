@@ -4,10 +4,9 @@
 window.CLParentData = {
   program: {
     name: 'GB · Great Baccalaureate',
-    tagline: '144권의 책으로 시작하는 생각의 여정',
+    tagline: '책으로 시작하는 생각의 여정',
     month: '1호의 책 · No. 1',
     monthNo: 1,
-    perYear: 144,
     note: '위대한 바칼로레아: 프랑스 바칼로레아의 교육 철학에서 영감을 받아, 스스로 질문하고 생각을 표현하는 힘을 기르는 독서 과정이에요.'
   },
   cycle: [

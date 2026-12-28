@@ -1,4 +1,4 @@
-/* The Library Tower: My Library grows one floor every month (12 books each, up to 144 a year).
+/* The Library Tower: My Library grows one floor every month (12 books each).
    Outside view: ground floor = My Room (decorated, ui/room.js), one floor per imported month (app/months/catalog.js),
    the next month's floor as "coming soon", and the roof = Hall of Certificates.
    A month floor: that month's 12 books on three bookcases (Level A, B, C) with each child's progress

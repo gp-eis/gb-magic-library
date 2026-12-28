@@ -117,7 +117,7 @@
     c.fillStyle = '#3b3552'; c.font = '700 24px Fredoka'; c.fillText('My Mate · ' + (window.CLMate ? CLMate.name() : 'Gerry'), W - 222, 878);
     c.fillStyle = '#8a7f6a'; c.font = '600 16px Sora'; c.fillText('YOUR READING FRIEND', W - 222, 902);
     c.textAlign = 'center';
-    c.fillStyle = '#8a7f6a'; c.font = '600 18px "Noto Sans KR"'; c.fillText('GB GREAT BACCALAUREATE · 144권의 책으로 시작하는 생각의 여정', W / 2, 924);
+    c.fillStyle = '#8a7f6a'; c.font = '600 18px "Noto Sans KR"'; c.fillText('GB GREAT BACCALAUREATE · 책으로 시작하는 생각의 여정', W / 2, 924);
     // big GB seal on the left of the steps
     seal(c, 236, 790, 76);
     c.fillStyle = '#fff'; c.font = '700 46px Fraunces'; c.fillText('GB', 236, 804);
