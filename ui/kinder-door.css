@@ -1,6 +1,7 @@
 /* GB Kinder door on the Level A shelf: see kinder-door.js */
-#cases .kd-ribbon{position:absolute;left:0;top:0;width:1180px;height:820px;z-index:5;pointer-events:none;overflow:visible}
-#cases .kd-ribbon .kd-bow,#cases .kd-ribbon .kd-tag{pointer-events:auto;cursor:pointer}
+#hall #cases>.kd-ribbon,#cases .kd-ribbon{position:absolute;left:0;top:0;width:1180px;height:820px;z-index:5;pointer-events:none;overflow:visible}
+#cases .kd-ribbon .kd-bow,#cases .kd-ribbon .kd-tag{cursor:pointer}
+#hall.scene.on #cases>.kd-ribbon .kd-bow,#hall.scene.on #cases>.kd-ribbon .kd-tag{pointer-events:auto}
 #cases.kd-locked .book[data-key^="A"] .tag{display:none}
 .kd-ribbon .kd-bow,.kd-ribbon .kd-bands,.kd-ribbon .kd-tag,.kd-ribbon .kd-glint{transform-box:view-box}
 .kd-ribbon .kd-bow{transform-origin:215.5px 444px}

@@ -676,7 +676,7 @@ html:not(.dev) .screen{width:min(100vw,calc(100vh * 1180 / 820))!important;width
   function openNook(){ if(busy) return; buildNook(); show('nook'); if(((realRecord&&realRecord.pages)||[]).some(p=>p&&p.imageBlob)) fillFrames(); else { fillFrames(); $('nookBubble').textContent=ml('nookArrive'); } }
 
   async function openBook(btn,L,i,origin){
-    if(L==='A' && window.CLKinder && !CLKinder.on()){ CLKinder.ask(); return; }   // Level A belongs to GB Kinder (ui/kinder-door.js)
+    if(L==='A' && window.CLKinder){ CLKinder.on() ? CLKinder.go(i) : CLKinder.ask(); return; }   // Level A belongs to GB Kinder (ui/kinder-door.js): subscribed = open it on GB Kinder
     if(bookOf(L,i).locked && window.CLKinder){ CLKinder.soon(L,i); return; }   // locked books (Level C · 1): coming soon
     if(busy) return; busy=true; current={L,i,origin};
     const bk=bookOf(L,i);
@@ -923,6 +923,11 @@ html:not(.dev) .screen{width:min(100vw,calc(100vh * 1180 / 820))!important;width
   function restoreReturn(){
     if(window.CL_LEAVING) return;   // this copy is only passing through on its way to the full window: leave the return note for it
     let ret=null; try{ ret=sessionStorage.getItem('cl.return'); sessionStorage.removeItem('cl.return'); }catch(e){}
+    if(location.hash==='#hall'){   // back from GB Kinder: straight to the shelves
+      seenOwl=true; buildShelves(); show('hall');
+      try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+      return;
+    }
     if(location.hash==='#myLibrary'){
       seenOwl=true; buildNook(); fillFrames(); show('nook');
       try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}

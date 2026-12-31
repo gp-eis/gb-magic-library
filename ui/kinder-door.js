@@ -149,6 +149,18 @@
     s.classList.add('kd-untie');
     setTimeout(decorate, 1500);
   }
+  /* subscribed: a Level A book opens on the GB Kinder site itself (user 2026-12-31). Same window, so GB Kinder's
+     "GB Magic Library" button can bring the family straight back to the hall (index.html#hall) for Level B and C. */
+  function back() { const u = (window.top || window).location; return u.origin + u.pathname.replace(/(play|index)\.html$/, '') + '#hall'; }
+  function go(i) {
+    if (!URL) { info(); return; }
+    const b = window.clBook && window.clBook('A', i) || {};
+    const to = URL + '?from=magic-library&book=' + encodeURIComponent(b.id || ('a1-' + (i + 1))) + '&back=' + encodeURIComponent(back());
+    card(`<div class="kd-top"><span class="kd-tagmini">GB Kinder</span></div>
+      <p><b>${b.t || ''}</b><br>GB Kinder에서 열려요! ✨<br><small>Opening in GB Kinder…</small></p>`);
+    try { window.CLTapSounds && window.CLTapSounds.play('magic'); } catch (e) {}
+    setTimeout(() => { try { (window.top || window).location.href = to; } catch (e) { location.href = to; } }, 900);
+  }
   function soon(L, i) {
     const b0 = document.querySelector('#cases .book[data-key="' + L + i + '"]');
     if (b0) { b0.classList.remove('kd-shake'); void b0.offsetWidth; b0.classList.add('kd-shake'); }
@@ -159,6 +171,6 @@
       <div class="kd-covers kd-dim">${covers}</div>
       <div class="kd-btns"><button type="button" class="kd-b2" data-kd-close>OK!</button></div>`);
   }
-  window.CLKinder = { on, decorate, ask, soon, reset() { set(false); decorate(); }, URL };
+  window.CLKinder = { on, decorate, ask, soon, go, reset() { set(false); decorate(); }, URL };
   decorate();
 })();
